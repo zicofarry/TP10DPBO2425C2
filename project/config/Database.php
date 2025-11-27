@@ -2,7 +2,7 @@
 class Database
 {
     private $host = "localhost";
-    private $database = "kitchen";
+    private $database = "library"; // Sesuaikan nama DB
     private $username = "root";
     private $password = "";
     private $conn;

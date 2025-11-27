@@ -1,127 +1,110 @@
 <?php
-require_once 'viewmodels/PelangganViewModel.php';
-require_once 'viewmodels/MenuViewModel.php';
-require_once 'viewmodels/PesananViewModel.php';
+require_once 'viewmodels/KategoriViewModel.php';
+require_once 'viewmodels/BukuViewModel.php';
+require_once 'viewmodels/AnggotaViewModel.php';
+require_once 'viewmodels/PeminjamanViewModel.php';
 
-$entity = isset($_GET['entity']) ? $_GET['entity'] : 'pelanggan';
+$entity = isset($_GET['entity']) ? $_GET['entity'] : 'kategori';
 $action = isset($_GET['action']) ? $_GET['action'] : 'list';
+$id = isset($_GET['id']) ? $_GET['id'] : null;
 
-if ($entity === 'pelanggan') {
-    $pelangganVM = new PelangganViewModel();
+switch ($entity) {
+    case 'kategori':
+        $vm = new KategoriViewModel();
+        if ($action == 'list') {
+            $kategoriList = $vm->getList();
+            require_once 'views/kategori_list.php';
+        } elseif ($action == 'add') {
+            require_once 'views/kategori_form.php';
+        } elseif ($action == 'save') {
+            $vm->add($_POST['nama_kategori']);
+            header("Location: index.php?entity=kategori");
+        } elseif ($action == 'edit') {
+            $data = $vm->getById($id);
+            require_once 'views/kategori_form.php';
+        } elseif ($action == 'update') {
+            $vm->update($id, $_POST['nama_kategori']);
+            header("Location: index.php?entity=kategori");
+        } elseif ($action == 'delete') {
+            $vm->delete($id);
+            header("Location: index.php?entity=kategori");
+        }
+        break;
 
-    switch ($action) {
-        case 'list':
-            $pelangganList = $pelangganVM->getPelangganList();
-            require_once 'views/pelanggan_list.php';
-            break;
-        case 'add':
-            require_once 'views/pelanggan_form.php';
-            break;
-        case 'edit':
-            $id = $_GET['id'];
-            $pelanggan = $pelangganVM->getPelangganById($id);
-            require_once 'views/pelanggan_form.php';
-            break;
-        case 'save':
-            $nama_pelanggan = $_POST['nama_pelanggan'];
-            $kontak = $_POST['kontak'];
-            $pelangganVM->addPelanggan($nama_pelanggan, $kontak);
-            header('Location: index.php?entity=pelanggan&action=list');
-            break;
-        case 'update':
-            $id = $_GET['id'];
-            $nama_pelanggan = $_POST['nama_pelanggan'];
-            $kontak = $_POST['kontak'];
-            $pelangganVM->updatePelanggan($id, $nama_pelanggan, $kontak);
-            header('Location: index.php?entity=pelanggan&action=list');
-            break;
-        case 'delete':
-            $id = $_GET['id'];
-            $pelangganVM->deletePelanggan($id);
-            header('Location: index.php?entity=pelanggan&action=list');
-            break;
-        default:
-            echo "Invalid action.";
-            break;
-    }
-} elseif ($entity === 'menu') {
-    $menuVM = new MenuViewModel();
+    case 'buku':
+        $vm = new BukuViewModel();
+        if ($action == 'list') {
+            $bukuList = $vm->getList();
+            require_once 'views/buku_list.php';
+        } elseif ($action == 'add') {
+            $kategoriList = $vm->getKategoriList(); // Untuk dropdown
+            require_once 'views/buku_form.php';
+        } elseif ($action == 'save') {
+            $vm->add($_POST['judul'], $_POST['penulis'], $_POST['penerbit'], $_POST['id_kategori']);
+            header("Location: index.php?entity=buku");
+        } elseif ($action == 'edit') {
+            $data = $vm->getById($id);
+            $kategoriList = $vm->getKategoriList();
+            require_once 'views/buku_form.php';
+        } elseif ($action == 'update') {
+            $vm->update($id, $_POST['judul'], $_POST['penulis'], $_POST['penerbit'], $_POST['id_kategori']);
+            header("Location: index.php?entity=buku");
+        } elseif ($action == 'delete') {
+            $vm->delete($id);
+            header("Location: index.php?entity=buku");
+        }
+        break;
 
-    switch ($action) {
-        case 'list':
-            $menuList = $menuVM->getMenuList();
-            require_once 'views/menu_list.php';
-            break;
-        case 'add':
-            require_once 'views/menu_form.php';
-            break;
-        case 'edit':
-            $id = $_GET['id'];
-            $menu = $menuVM->getMenuById($id);
-            require_once 'views/menu_form.php';
-            break;
-        case 'save':
-            $nama_menu = $_POST['nama_menu'];
-            $menuVM->addMenu($nama_menu);
-            header('Location: index.php?entity=menu&action=list');
-            break;
-        case 'update':
-            $id = $_GET['id'];
-            $nama_menu = $_POST['nama_menu'];
-            $menuVM->updateMenu($id, $nama_menu);
-            header('Location: index.php?entity=menu&action=list');
-            break;
-        case 'delete':
-            $id = $_GET['id'];
-            $menuVM->deleteMenu($id);
-            header('Location: index.php?entity=menu&action=list');
-            break;
-        default:
-            echo "Invalid action.";
-            break;
-    }
-} elseif ($entity === 'pesanan') {
-    $pesananVM = new PesananViewModel();
+    case 'anggota':
+        $vm = new AnggotaViewModel();
+        if ($action == 'list') {
+            $anggotaList = $vm->getList();
+            require_once 'views/anggota_list.php';
+        } elseif ($action == 'add') {
+            require_once 'views/anggota_form.php';
+        } elseif ($action == 'save') {
+            $vm->add($_POST['nama_anggota'], $_POST['nomor_telepon'], $_POST['alamat']);
+            header("Location: index.php?entity=anggota");
+        } elseif ($action == 'edit') {
+            $data = $vm->getById($id);
+            require_once 'views/anggota_form.php';
+        } elseif ($action == 'update') {
+            $vm->update($id, $_POST['nama_anggota'], $_POST['nomor_telepon'], $_POST['alamat']);
+            header("Location: index.php?entity=anggota");
+        } elseif ($action == 'delete') {
+            $vm->delete($id);
+            header("Location: index.php?entity=anggota");
+        }
+        break;
 
-    switch ($action) {
-        case 'list':
-            $pesananList = $pesananVM->getPesananList();
-            require_once 'views/pesanan_list.php';
-            break;
-        case 'add':
-            $pelangganList = $pesananVM->getPelanggans();
-            $menuList = $pesananVM->getMenus();
-            require_once 'views/pesanan_form.php';
-            break;
-        case 'edit':
-            $id = $_GET['id'];
-            $pesanan = $pesananVM->getPesananById($id);
-            require_once 'views/pesanan_form.php';
-            break;
-        case 'save':
-            $id_menu = $_POST['id_menu'];
-            $id_pelanggan = $_POST['id_pelanggan'];
-            $jumlah = $_POST['jumlah'];
-            $pesananVM->addPesanan($id_menu, $id_pelanggan, $jumlah);
-            header('Location: index.php?entity=pesanan&action=list');
-            break;
-        case 'update':
-            $id = $_GET['id'];
-            $id_menu = $_POST['id_menu'];
-            $id_pelanggan = $_POST['id_pelanggan'];
-            $jumlah = $_POST['jumlah'];
-            $pesananVM->updatePesanan($id, $id_menu, $id_pelanggan, $jumlah);
-            header('Location: index.php?entity=pesanan&action=list');
-            break;
-        case 'delete':
-            $id = $_GET['id'];
-            $pesananVM->deletePesanan($id);
-            header('Location: index.php?entity=pesanan&action=list');
-            break;
-        default:
-            echo "Invalid action.";
-            break;
-    }
-} else {
-    echo "Invalid entity.";
+    case 'peminjaman':
+        $vm = new PeminjamanViewModel();
+        if ($action == 'list') {
+            $peminjamanList = $vm->getList();
+            require_once 'views/peminjaman_list.php';
+        } elseif ($action == 'add') {
+            $anggotaList = $vm->getAnggotaList();
+            $bukuList = $vm->getBukuList();
+            require_once 'views/peminjaman_form.php';
+        } elseif ($action == 'save') {
+            $vm->add($_POST['id_anggota'], $_POST['id_buku'], $_POST['tanggal_pinjam']);
+            header("Location: index.php?entity=peminjaman");
+        } elseif ($action == 'edit') {
+            $data = $vm->getById($id);
+            $anggotaList = $vm->getAnggotaList();
+            $bukuList = $vm->getBukuList();
+            require_once 'views/peminjaman_form.php';
+        } elseif ($action == 'update') {
+            $vm->update($id, $_POST['id_anggota'], $_POST['id_buku'], $_POST['tanggal_pinjam'], $_POST['tanggal_kembali'], $_POST['status']);
+            header("Location: index.php?entity=peminjaman");
+        } elseif ($action == 'delete') {
+            $vm->delete($id);
+            header("Location: index.php?entity=peminjaman");
+        }
+        break;
+
+    default:
+        echo "Entity not found. <a href='index.php?entity=kategori'>Go Home</a>";
+        break;
 }
+?>
