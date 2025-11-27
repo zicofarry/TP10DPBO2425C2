@@ -105,3 +105,5 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi ini di komputer lokal:
   * **Transaksi Peminjaman:** Mencatat peminjaman buku oleh anggota, mengubah status peminjaman, dan mencatat tanggal pengembalian.
 
 # Dokumentasi
+
+https://github.com/user-attachments/assets/24f9aa86-d251-4c75-9e20-acebebbb2788
