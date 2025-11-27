@@ -2,7 +2,8 @@
 Saya Muhammad 'Azmi Salam dengan NIM 2406010 mengerjakan Tugas Praktikum 10 pada Mata Kuliah Desain dan Pemrograman Berorientasi Objek (DPBO) untuk keberkahan-Nya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin
 
 
-# Sistem Manajemen Perpustakaan (Library Management System)
+# Sistem Manajemen Perpustakaan
+
 
 ## Deskripsi Proyek
 
@@ -19,12 +20,9 @@ Aplikasi ini menerapkan pola arsitektur **MVVM (Model-View-ViewModel)** dengan r
   * **ViewModel:** Bertindak sebagai perantara antara Model dan View. ViewModel mengambil data dari Model, memprosesnya jika diperlukan, dan menyediakannya untuk View.
   * **Controller (Index):** Bertindak sebagai *entry point* yang mengatur navigasi dan *data binding* antara View dan ViewModel.
 
-## Spesifikasi Teknis
+## Diagram
 
-  * **Bahasa Pemrograman:** PHP (Native)
-  * **Basis Data:** MySQL / MariaDB
-  * **Server:** Apache (via XAMPP/Laragon)
-  * **Frontend:** HTML5, CSS3 (Custom Styling)
+<img src="dokumentasi/Diagram.png" style="width: 100%;"> 
 
 ## Desain Basis Data
 
@@ -50,52 +48,49 @@ Sistem ini menggunakan basis data relasional dengan 4 tabel utama yang saling te
 Struktur direktori proyek disusun berdasarkan pola MVVM:
 
 ```text
-/project
-|-- config/
-|   |-- Database.php        # Konfigurasi koneksi database PDO
-|-- database/
-|   |-- library.sql         # File import database MySQL
-|-- models/                 # Akses data langsung (Query SQL)
-|   |-- Anggota.php
-|   |-- Buku.php
-|   |-- Kategori.php
-|   |-- Peminjaman.php
-|-- viewmodels/             # Logika penghubung Model dan View
-|   |-- AnggotaViewModel.php
-|   |-- BukuViewModel.php
-|   |-- KategoriViewModel.php
-|   |-- PeminjamanViewModel.php
-|-- views/                  # Antarmuka Pengguna (HTML/PHP)
-|   |-- template/           # Header dan Footer
-|   |-- anggota_list.php
-|   |-- anggota_form.php
-|   |-- buku_list.php
-|   |-- ... (file view lainnya)
-|-- index.php               # Controller utama (Routing & Data Binding)
-```
-
-## Panduan Instalasi
-
-Ikuti langkah-langkah berikut untuk menjalankan aplikasi ini di komputer lokal:
-
-1.  **Persiapan Lingkungan:**
-    Pastikan Anda telah menginstal XAMPP atau Laragon yang mencakup Apache dan MySQL.
-
-2.  **Konfigurasi Database:**
-
-      * Buka phpMyAdmin atau klien database lainnya.
-      * Buat database baru dengan nama `library`.
-      * Impor file SQL yang terletak di `project/database/library.sql`.
-
-3.  **Konfigurasi Koneksi:**
-
-      * Buka file `project/config/Database.php`.
-      * Sesuaikan konfigurasi `$username`, `$password`, dan `$database` jika diperlukan (Default: root, tanpa password, db: library).
-
-4.  **Menjalankan Aplikasi:**
-
-      * Pindahkan folder proyek ke direktori server (`htdocs` untuk XAMPP atau `www` untuk Laragon).
-      * Buka browser dan akses alamat: `http://localhost/nama_folder_proyek/project/index.php`.
+TP10DPBO2425C2/
+├── project/
+│   ├── config/
+│   │   └── Database.php
+│   │
+│   ├── database/
+│   │   └── library.sql
+│   │
+│   ├── models/
+│   │   ├── Anggota.php 
+│   │   ├── Buku.php 
+│   │   ├── Kategori.php 
+│   │   └── Peminjaman.php 
+│   │
+│   ├── viewmodels/
+│   │   ├── AnggotaViewModel.php 
+│   │   ├── BukuViewModel.php 
+│   │   ├── KategoriViewModel.php 
+│   │   └── PeminjamanViewModel.php 
+│   │
+│   ├── views/
+│   │   ├── template
+│   │   │   ├── header.php
+│   │   │   └── footer.php
+│   │   │   
+│   │   ├── anggota_list.php
+│   │   ├── anggota_form.php
+│   │   ├── buku_list.php
+│   │   ├── buku_form.php
+│   │   ├── kategori_list.php
+│   │   ├── kategori_form.php
+│   │   ├── peminjaman_list.php
+│   │   └── peminjaman_form.php
+│   │
+│   └── index.php
+│
+├── dokumentasi/
+│   ├── Diagram.png
+│   └── Record.mp4
+│
+├── library.sql
+└── README.md
+````
 
 ## Fitur Utama
 
